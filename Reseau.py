@@ -45,8 +45,17 @@ class Reseau:
         self.noeud_entree, self.noeuds, self.arcs  = self.strat.configurer(t)
 
     def afficher(self) -> None:
-        # TODO
-        pass
+        print("Noeud d'entree :", self.noeud_entree)
+        print("Noeuds :")
+        if len(self.noeuds) == 0:
+            print("  aucun")
+        for n in self.noeuds:
+            print("  ", n, ":", self.noeuds[n])
+            print("Arcs :")
+        if len(self.arcs) == 0:
+            print("  aucun")
+        for a in self.arcs:
+            print("  ", a[0], "-", a[1])
 
     def afficher_avec_terrain(self, t: Terrain) -> None:
         for ligne, l in enumerate(t.cases):

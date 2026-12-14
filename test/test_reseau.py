@@ -1,5 +1,7 @@
 
 import unittest
+import io
+import contextlib
 import xmlrunner
 
 from Reseau import Reseau
@@ -12,12 +14,45 @@ class TestReseau(unittest.TestCase):
         self.fail()
 
     def test_ajout_noeud(self):
-        # TODO
-        self.fail()
+        r = Reseau()
+        r.ajouter_noeud(0, (0, 0))
+        self.assertEqual(r.noeuds[0], (0, 0))
+        r.ajouter_noeud(1, (1, 2))
+        self.assertEqual(len(r.noeuds), 2)
+        self.assertEqual(r.noeuds[1], (1, 2))
+        r.ajouter_noeud(-1, (2, 2))
+        self.assertEqual(len(r.noeuds), 2)
+        self.assertNotIn(-1, r.noeuds)
 
     def test_ajout_arc(self):
-        # TODO
-        self.fail()
+        r = Reseau()
+        r.ajouter_noeud(0, (0, 0))
+        r.ajouter_noeud(1, (0, 1))
+        r.ajouter_arc(0, 1)
+        self.assertEqual(r.arcs, [(0, 1)])
+        r.ajouter_arc(1, 0)
+        self.assertEqual(len(r.arcs), 1)
+        r.ajouter_arc(0, 5)
+        self.assertEqual(len(r.arcs), 1)
+        r.ajouter_noeud(2, (1, 1))
+        r.ajouter_arc(2, 0)
+        self.assertIn((0, 2), r.arcs)
+    
+    def test_afficher(self):
+        r = Reseau()
+        sortie = io.StringIO()
+        with contextlib.redirect_stdout(sortie):
+            r.afficher()
+        self.assertIn("aucun", sortie.getvalue())
+        r.ajouter_noeud(0, (0, 0))
+        r.ajouter_noeud(1, (0, 1))
+        r.definir_entree(0)
+        r.ajouter_arc(0, 1)
+        sortie = io.StringIO()
+        with contextlib.redirect_stdout(sortie):
+            r.afficher()
+        self.assertIn("(0, 1)", sortie.getvalue())
+        self.assertIn("0 - 1", sortie.getvalue())
 
     def test_validation_correcte(self):
         r = Reseau()
