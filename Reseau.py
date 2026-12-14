@@ -51,7 +51,7 @@ class Reseau:
             print("  aucun")
         for n in self.noeuds:
             print("  ", n, ":", self.noeuds[n])
-            print("Arcs :")
+        print("Arcs :")
         if len(self.arcs) == 0:
             print("  aucun")
         for a in self.arcs:
