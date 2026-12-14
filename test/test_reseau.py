@@ -53,6 +53,7 @@ class TestReseau(unittest.TestCase):
             r.afficher()
         self.assertIn("(0, 1)", sortie.getvalue())
         self.assertIn("0 - 1", sortie.getvalue())
+        self.assertEqual(sortie.getvalue().count("Arcs :"), 1)
 
     def test_validation_correcte(self):
         r = Reseau()
