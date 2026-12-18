@@ -61,17 +61,7 @@ class Terrain:
         return (-1, -1)
 
     def afficher(self):
-        for l in self.cases:
-            for c in l:
-                if c == Case.OBSTACLE:
-                    print("X", end="")
-                if c == Case.CLIENT:
-                    print("C", end="")
-                if c == Case.VIDE:
-                    print("~", end="")
-                if c == Case.ENTREE:
-                    print("E", end="")
-                else:
-                    print(" ", end="")
-            print()
-
+        symboles = {Case.OBSTACLE: "X", Case.CLIENT: "C",
+                    Case.VIDE: "~", Case.ENTREE: "E"}
+        for ligne in self.cases:
+            print(" ".join(symboles[c] for c in ligne))

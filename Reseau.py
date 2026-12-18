@@ -1,31 +1,36 @@
-
 from Terrain import Terrain, Case
 from StrategieReseau import StrategieReseau, StrategieReseauAuto
+
 
 class Reseau:
     def __init__(self):
         self.strat = StrategieReseauAuto()
         self.noeuds = {}
         self.arcs = []
-
         self.noeud_entree = -1
 
     def definir_entree(self, n: int) -> None:
         self.noeud_entree = n if type(n) is int and n in self.noeuds else -1
 
     def ajouter_noeud(self, n: int, coords: tuple[int, int]):
-        if n >= 0:
+        if (type(n) is int and n >= 0 and n not in self.noeuds
+                and isinstance(coords, tuple) and len(coords) == 2
+                and all(type(c) is int and c >= 0 for c in coords)
+                and coords not in self.noeuds.values()):
             self.noeuds[n] = coords
 
+    @staticmethod
+    def voisins(p, q):
+        return abs(p[0] - q[0]) + abs(p[1] - q[1]) == 1
+
     def ajouter_arc(self, n1: int, n2: int) -> None:
-        if n1 > n2:
-            tmp = n2
-            n2 = n1
-            n1 = tmp
-        if n1 not in self.noeuds.keys() or n2 not in self.noeuds.keys():
+        if n1 not in self.noeuds or n2 not in self.noeuds:
             return
-        if (n1, n2) not in self.arcs:
-            self.arcs.append((n1, n2))
+        if not self.voisins(self.noeuds[n1], self.noeuds[n2]):
+            return
+        arc = tuple(sorted((n1, n2)))
+        if arc not in self.arcs:
+            self.arcs.append(arc)
 
     def set_strategie(self, strat: StrategieReseau):
         self.strat = strat
@@ -75,38 +80,37 @@ class Reseau:
         return set(t.get_clients()).issubset(set(self.noeuds.values()))
 
     def configurer(self, t: Terrain):
-        self.noeud_entree, self.noeuds, self.arcs  = self.strat.configurer(t)
+        self.noeud_entree, self.noeuds, self.arcs = self.strat.configurer(t)
 
     def afficher(self) -> None:
-        # TODO
-        pass
+        print("Noeud d'entree :", self.noeud_entree)
+        print("Noeuds :")
+        if len(self.noeuds) == 0:
+            print("  aucun")
+        for n in self.noeuds:
+            print("  ", n, ":", self.noeuds[n])
+        print("Arcs :")
+        if len(self.arcs) == 0:
+            print("  aucun")
+        for a in self.arcs:
+            print("  ", a[0], "-", a[1])
 
     def afficher_avec_terrain(self, t: Terrain) -> None:
-        for ligne, l in enumerate(t.cases):
-            for colonne, c in enumerate(l):
-                if (ligne, colonne) not in self.noeuds.values():
-                    if c == Case.OBSTACLE:
-                        print("X", end="")
-                    if c == Case.CLIENT:
-                        print("C", end="")
-                    if c == Case.VIDE:
-                        print("~", end="")
-                    if c == Case.ENTREE:
-                        print("E", end="")
-                    else:
-                        print(" ", end="")
+        positions = set(self.noeuds.values())
+        for i, ligne in enumerate(t.cases):
+            symboles = []
+            for j, case in enumerate(ligne):
+                present = (i, j) in positions
+                if case == Case.ENTREE:
+                    symbole = "E"
+                elif case == Case.CLIENT:
+                    symbole = "C" if present else "c"
+                elif case == Case.OBSTACLE:
+                    symbole = "T" if present else "X"
                 else:
-                    if c == Case.OBSTACLE:
-                        print("T", end="")
-                    if c == Case.CLIENT:
-                        print("C", end="")
-                    if c == Case.VIDE:
-                        print("+", end="")
-                    if c == Case.ENTREE:
-                        print("E", end="")
-                    else:
-                        print(" ", end="")
-            print()
+                    symbole = "+" if present else "~"
+                symboles.append(symbole)
+            print(" ".join(symboles))
 
     def calculer_cout(self, t: Terrain) -> float:
         cout = 0
@@ -118,4 +122,3 @@ class Reseau:
             else:
                 cout += 1
         return cout
-
