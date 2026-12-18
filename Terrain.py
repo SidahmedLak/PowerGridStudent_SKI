@@ -18,7 +18,7 @@ class Terrain:
         with open(fichier, "r") as f:
             ligne_max = 0
             for ligne in f:
-                ligne = list(ligne)[:-1]
+                ligne = list(ligne.rstrip("\r\n"))
                 ligne_cases = []
                 n = 0
                 for c in ligne:
@@ -54,8 +54,11 @@ class Terrain:
         return clients
 
     def get_entree(self) -> tuple[int, int]:
-        # TODO
-        return None
+        for i, ligne in enumerate(self.cases):
+            for j, case in enumerate(ligne):
+                if case == Case.ENTREE:
+                    return (i, j)
+        return (-1, -1)
 
     def afficher(self):
         symboles = {Case.OBSTACLE: "X", Case.CLIENT: "C",
