@@ -9,7 +9,7 @@ def exporter_svg(t, r, fichier):
     hauteur = len(t.cases) * taille
     couleurs = {Case.VIDE: "#edf2f5", Case.OBSTACLE: "#eaa49a",
                 Case.CLIENT: "#75a9e3", Case.ENTREE: "#78bd98"}
-    svg = [f'<svg xmlns="http://w3.org" width="{largeur}" height="{hauteur}" viewBox="0 0 {largeur} {hauteur}">']
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{largeur}" height="{hauteur}" viewBox="0 0 {largeur} {hauteur}">']
     for i, ligne in enumerate(t.cases):
         for j, c in enumerate(ligne):
             svg.append(f'<rect x="{j*taille}" y="{i*taille}" width="{taille}" height="{taille}" fill="{couleurs[c]}" stroke="white"/>')

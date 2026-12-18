@@ -20,7 +20,7 @@ class TestVisualisation(unittest.TestCase):
             fichier = Path(dossier) / "reseau.svg"
             exporter_svg(t, r, fichier)
             racine = ElementTree.parse(fichier).getroot()
-            ns = {"s": "http://w3.org"}
+            ns = {"s": "http://www.w3.org/2000/svg"}
             self.assertEqual(len(racine.findall("s:rect", ns)), 2)
             self.assertEqual(len(racine.findall("s:line", ns)), 1)
             self.assertEqual(len(racine.findall("s:circle", ns)), 2)
