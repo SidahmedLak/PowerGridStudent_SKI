@@ -15,29 +15,25 @@ class TestReseau(unittest.TestCase):
 
     def test_ajout_noeud(self):
         r = Reseau()
-        r.ajouter_noeud(0, (0, 0))
-        self.assertEqual(r.noeuds[0], (0, 0))
+        r.ajouter_noeud(0, (1, 2))
+        r.ajouter_noeud(0, (3, 4))
+        r.ajouter_noeud(-1, (0, 0))
+        r.ajouter_noeud("1", (0, 1))
         r.ajouter_noeud(1, (1, 2))
-        self.assertEqual(len(r.noeuds), 2)
-        self.assertEqual(r.noeuds[1], (1, 2))
-        r.ajouter_noeud(-1, (2, 2))
-        self.assertEqual(len(r.noeuds), 2)
-        self.assertNotIn(-1, r.noeuds)
+        self.assertEqual(r.noeuds, {0: (1, 2)})
 
     def test_ajout_arc(self):
         r = Reseau()
         r.ajouter_noeud(0, (0, 0))
         r.ajouter_noeud(1, (0, 1))
-        r.ajouter_arc(0, 1)
-        self.assertEqual(r.arcs, [(0, 1)])
-        r.ajouter_arc(1, 0)
-        self.assertEqual(len(r.arcs), 1)
-        r.ajouter_arc(0, 5)
-        self.assertEqual(len(r.arcs), 1)
         r.ajouter_noeud(2, (1, 1))
-        r.ajouter_arc(2, 0)
-        self.assertIn((0, 2), r.arcs)
-    
+        r.ajouter_arc(0, 1)
+        r.ajouter_arc(1, 0)
+        r.ajouter_arc(0, 99)
+        r.ajouter_arc(0, 0)
+        r.ajouter_arc(0, 2)
+        self.assertEqual(r.arcs, [(0, 1)])
+
     def test_afficher(self):
         r = Reseau()
         sortie = io.StringIO()

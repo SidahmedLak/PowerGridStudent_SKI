@@ -3,6 +3,7 @@ from Terrain import Case
 
 
 def exporter_svg(t, r, fichier):
+    """Exporte les cases et les arcs réels en SVG, sans bibliothèque externe."""
     taille = 30
     largeur = max((len(l) for l in t.cases), default=0) * taille
     hauteur = len(t.cases) * taille

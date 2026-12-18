@@ -1,16 +1,17 @@
-
 from Terrain import Terrain, Case
+
 
 class StrategieReseau:
     def configurer(self, t: Terrain) -> tuple[int, dict[int, tuple[int, int]], list[tuple[int, int]]]:
         return -1, {}, []
+
 
 class StrategieReseauManuelle(StrategieReseau):
     def configurer(self, t: Terrain) -> tuple[int, dict[int, tuple[int, int]], list[tuple[int, int]]]:
         from Reseau import Reseau
         r = Reseau()
         entree = t.get_entree()
-        if entree is None:
+        if entree in (None, (-1, -1)):
             print("Pas d'entree dans le terrain")
             return -1, {}, []
         r.ajouter_noeud(0, entree)
@@ -23,7 +24,10 @@ class StrategieReseauManuelle(StrategieReseau):
             print("1 : ajouter un noeud")
             print("2 : ajouter une liaison")
             print("3 : terminer")
-            choix = input("Choix : ")
+            try:
+                choix = input("Choix : ")
+            except EOFError:
+                break
             if choix == "1":
                 try:
                     ligne = int(input("Ligne : "))
@@ -50,6 +54,8 @@ class StrategieReseauManuelle(StrategieReseau):
                     print("Un des noeuds n'existe pas")
                 elif (min(n1, n2), max(n1, n2)) in r.arcs:
                     print("Cette liaison existe deja")
+                elif not r.voisins(r.noeuds[n1], r.noeuds[n2]):
+                    print("Les cases doivent etre voisines")
                 else:
                     r.ajouter_arc(n1, n2)
             elif choix == "3":
@@ -58,8 +64,8 @@ class StrategieReseauManuelle(StrategieReseau):
                 print("Choix invalide")
         return r.noeud_entree, r.noeuds, r.arcs
 
+
 class StrategieReseauAuto(StrategieReseau):
     def configurer(self, t: Terrain) -> tuple[int, dict[int, tuple[int, int]], list[tuple[int, int]]]:
         # TODO
         return -1, {}, []
-
